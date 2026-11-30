@@ -1,0 +1,30 @@
+[
+  {
+    "id": "REQ-014",
+    "amount": 46000,
+    "supplier": "Тест-Снаб",
+    "attachment": true,
+    "seen": false
+  },
+  {
+    "id": "REQ-015",
+    "amount": 132000,
+    "supplier": "Тест-Снаб",
+    "attachment": true,
+    "seen": false
+  },
+  {
+    "id": "REQ-016",
+    "amount": 82000,
+    "supplier": "Тест-Снаб",
+    "attachment": false,
+    "seen": false
+  },
+  {
+    "id": "REQ-014",
+    "amount": 46000,
+    "supplier": "Тест-Снаб",
+    "attachment": true,
+    "seen": true
+  }
+]

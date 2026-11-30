@@ -1,0 +1,70 @@
+{
+  "name": "Закупки — тестовый маршрут",
+  "nodes": [
+    {
+      "id": "09fc2d38-cf4a-4a2d-bbfd-ed405faafb66",
+      "name": "Ручной запуск",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "758389e8-2530-4d8c-a9b4-a0004dfbce35",
+      "name": "Тестовые заявки",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{\"id\":\"REQ-014\",\"amount\":46000,\"supplier\":\"Тест-Снаб\",\"attachment\":true,\"seen\":false},{\"id\":\"REQ-015\",\"amount\":132000,\"supplier\":\"Тест-Снаб\",\"attachment\":true,\"seen\":false},{\"id\":\"REQ-016\",\"amount\":82000,\"supplier\":\"Тест-Снаб\",\"attachment\":false,\"seen\":false},{\"id\":\"REQ-014\",\"amount\":46000,\"supplier\":\"Тест-Снаб\",\"attachment\":true,\"seen\":true}].map(json => ({ json }));"
+      },
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "id": "56fba6eb-5840-4be6-9224-2498aade44fb",
+      "name": "Проверить маршрут",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function routeRequest({ id, amount, supplier, attachment, seen }) {\n  if (typeof id !== 'string' || !id || !Number.isFinite(amount) || amount <= 0 || !supplier || !attachment) {\n    return { route: 'Уточнение', explanation: 'У заявки не хватает обязательных полей или вложения.' };\n  }\n  if (seen) return { route: 'Дубль', explanation: 'Идентификатор уже обработан. Повторную задачу не создаём.' };\n  if (amount >= 100000) return { route: 'Согласование', explanation: 'Сумму от 100 000 ₽ проверяет руководитель.' };\n  return { route: 'Закупки', explanation: 'Заявка прошла проверку и готова к передаче в очередь закупок.' };\n}\nreturn $input.all().map(({ json }) => ({ json: { ...json, ...routeRequest(json) } }));"
+      },
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Ручной запуск": {
+      "main": [
+        [
+          {
+            "node": "Тестовые заявки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Тестовые заявки": {
+      "main": [
+        [
+          {
+            "node": "Проверить маршрут",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

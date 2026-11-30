@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Маршрутизация заявок в Make</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="frame sheet">
+    <a href="../#n8n">К демо закупок</a>
+    <h1>Заявки в Make</h1>
+    <p>Соберите сценарий с тестовым webhook. Маршруты можно проверить в истории прогона без подключения CRM или почты.</p>
+    <ol>
+      <li>Добавьте <strong>Webhooks → Custom webhook</strong>. Запустите <strong>Run once</strong> и отправьте один JSON-объект из файла ниже, чтобы Make определил поля.</li>
+      <li>Добавьте <strong>Router</strong> с четырьмя ветками. На выходе каждой ветки поставьте <strong>Tools → Set variable</strong> и запишите название маршрута в переменную <code>route</code>.</li>
+      <li><strong>Уточнение.</strong> Пропускайте заявку, если отсутствует ID или поставщик, сумма меньше либо равна нулю или <code>attachment</code> равно <code>false</code>. Объедините эти условия через OR.</li>
+      <li><strong>Дубль.</strong> Поля валидны и <code>seen</code> равно <code>true</code>. В тестовом событии это поле задано заранее. В рабочем сценарии его можно заменить поиском ID в Data Store.</li>
+      <li><strong>Согласование.</strong> Поля валидны, <code>seen</code> равно <code>false</code>, сумма от 100 000 ₽.</li>
+      <li><strong>Закупки.</strong> Поля валидны, <code>seen</code> равно <code>false</code>, сумма меньше 100 000 ₽.</li>
+    </ol>
+    <p>Прогоните четыре события по одному. В каждом случае должна сработать ровно одна ветка.</p>
+    <p><a href="./zakupki-examples.json" download>Скачать тестовые заявки</a></p>
+  </main>
+</body>
+</html>
