@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Financecalc и четыре интерактивных примера автоматизации для производственных команд.">
-  <meta name="theme-color" content="#e9eef2">
-  <title>Портфолио Андрея по прикладному ИИ</title>
+  <meta name="description" content="Портфолио @ndrewx. Рабочий кейс Financecalc и интерактивные примеры автоматизации." >
+  <meta name="theme-color" content="#161719">
+  <title>Проекты по AI-автоматизации | @ndrewx</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 10l7 6-7 6m10 0h5' stroke='%23f2a58c' stroke-width='2' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -13,130 +14,177 @@
   <a class="skip" href="#main">К содержанию</a>
   <header class="masthead">
     <div class="frame bar">
-      <a class="brand" href="#main"><span class="mark" aria-hidden="true">⌁</span> Андрей <small>Прикладной ИИ</small></a>
-      <nav aria-label="Разделы портфолио">
-        <a href="#financecalc">Financecalc</a>
-        <a href="#demos">Демо</a>
-        <a href="https://github.com/Ndrewndrew/ai-portfolio">GitHub</a>
+      <a class="identity" href="https://t.me/ndrewx" aria-label="@ndrewx в Telegram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 4.7 18.8 20c-.3 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.3-.1-.5-.6-.2L6.2 13.6 1.3 12c-1.1-.3-1.1-1 .2-1.5l19.3-7.4c.9-.3 1.6.2 1.2 1.6Z"/></svg>
+        <span>@ndrewx</span>
+      </a>
+      <nav class="head-links" aria-label="Основная навигация">
+        <a href="#demos">Проекты</a>
+        <a href="https://github.com/Ndrewndrew/ai-portfolio">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="frame hero" id="financecalc" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Как ИИ исправляет сбой</h1>
-        <p>На Financecalc я автоматизировал путь от выбора темы до проверки и планирования публикации.</p>
-        <div class="hero-actions">
-          <button type="button" class="primary" data-example="source" disabled>Запустить разбор</button>
-          <a href="#demos">Смотреть другие демо</a>
+  <main class="frame" id="main">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">AI-автоматизация<span>.</span></h1>
+      <p>Я разрабатываю веб-продукты и встраиваю ИИ в рабочие процессы. На Financecalc запустил редакционный конвейер с проверкой источников и восстановлением после сбоев.</p>
+    </section>
+    <div class="workbench" id="demos">
+      <aside class="catalog">
+        <h2>Проекты</h2>
+        <nav class="cases" aria-label="Кейсы портфолио">
+          <a data-case="financecalc" href="#financecalc" aria-current="true"><span class="case-index">01</span><span class="case-name">Financecalc<small>Рабочий кейс</small></span><span class="case-glyph" aria-hidden="true">↳</span></a>
+          <a data-case="rag" href="#rag"><span class="case-index">02</span><span class="case-name">Регламенты<small>RAG / LangChain</small></span><span class="case-glyph" aria-hidden="true">↳</span></a>
+          <a data-case="n8n" href="#n8n"><span class="case-index">03</span><span class="case-name">Закупки<small>n8n / Make</small></span><span class="case-glyph" aria-hidden="true">↳</span></a>
+          <a data-case="speech" href="#speech"><span class="case-index">04</span><span class="case-name">Звонки<small>Речевая аналитика</small></span><span class="case-glyph" aria-hidden="true">↳</span></a>
+          <a data-case="erp" href="#erp"><span class="case-index">05</span><span class="case-name">Заказы<small>Odoo / 1С / CRM</small></span><span class="case-glyph" aria-hidden="true">↳</span></a>
+        </nav>
+      </aside>
+
+      <section class="case-panel" id="financecalc" aria-labelledby="finance-title">
+        <header class="case-header">
+          <div class="case-top"><span class="case-type production">Financecalc</span><a href="https://financecalc.ru/">Открыть сайт <span aria-hidden="true">↗</span></a></div>
+          <h2 id="finance-title">Что происходит после сбоя</h2>
+          <p>Тестовый прогон рабочего конвейера. Измените вход и проследите, когда материал попадает в календарь.</p>
+        </header>
+        <div class="case-body">
+          <div class="toolbar finance-tools">
+            <label>Сценарий
+              <select id="finance-scenario"><option value="source">Цифра не сходится</option><option value="queue">Очередь зациклилась</option><option value="budget">Источник недоступен</option></select>
+            </label>
+            <label id="draft-field">Дней в черновике<input id="draft-days" type="number" min="1" max="99" value="10" inputmode="numeric"></label>
+            <label class="checkbox"><input id="allow-repair" type="checkbox" checked>Автоповтор</label>
+            <button type="button" class="button primary" id="finance-run">Запустить</button>
+          </div>
+          <div class="finance-content split">
+            <div class="trace">
+              <ol class="trace-steps" aria-label="Этапы прогона">
+                <li><button type="button" data-step="0"><span>01</span>Generate</button></li>
+                <li><button type="button" data-step="1"><span>02</span>Execute</button></li>
+                <li><button type="button" data-step="2"><span>03</span>Observe</button></li>
+                <li><button type="button" data-step="3"><span>04</span>Repair</button></li>
+              </ol>
+              <div id="trace-result" class="readout trace-result" aria-live="polite">
+                <strong>Прогон готов</strong><p>Запустите проверку черновика.</p>
+              </div>
+            </div>
+            <div class="diff">
+              <div class="diff-row"><span>Черновик</span><p id="finance-before">Срок обработки заявки составляет 10 дн.</p></div>
+              <div class="diff-row"><span>После проверки</span><p id="finance-after">Пока ожидает проверки</p></div>
+              <div class="verdict" id="finance-verdict" aria-live="polite">Готов к запуску</div>
+            </div>
+          </div>
+          <p class="case-note">Я спроектировал цепочку от отбора тем до планирования выпуска и добавил отчёты о прогонах в Telegram.</p>
         </div>
-      </div>
-      <figure class="trace">
-        <div class="trace-bar">
-          <figcaption>Financecalc <span>демо рабочего кейса</span></figcaption>
-          <button type="button" class="quiet" id="trace-next" disabled>Дальше</button>
+      </section>
+
+      <section class="case-panel" id="rag" aria-labelledby="rag-title" hidden>
+        <header class="case-header">
+          <div class="case-top"><span class="case-type">Демо / RAG</span><a href="./demos/rag_langchain.py">Код LangChain <span aria-hidden="true">↗</span></a></div>
+          <h2 id="rag-title">Ответ с опорой на регламент</h2>
+          <p>Задайте вопрос о поставках или закупках. Проверьте цитату и порог, ниже которого система не даёт ответ.</p>
+        </header>
+        <div class="case-body">
+          <form id="rag-form" class="toolbar rag-tools" role="search">
+            <label>Вопрос<input id="rag-query" name="question" maxlength="160" required value="Что делать, если продавлена коробка?"></label>
+            <button class="button primary" type="submit">Найти</button>
+          </form>
+          <div class="quick-picks" aria-label="Примеры вопросов">
+            <button type="button" data-query="Что делать, если продавлена коробка?">Повреждение</button>
+            <button type="button" data-query="Кто одобряет срочный заказ поставщику?">Срочная закупка</button>
+            <button type="button" data-query="Как оформить отпуск?">Вопрос вне базы</button>
+          </div>
+          <div class="split rag-content">
+            <div class="readout" id="rag-result" aria-live="polite"><strong>Здесь появится цитата</strong><p>Используйте пример или напишите свой вопрос.</p></div>
+            <div class="ranking">
+              <label class="range-label" for="rag-threshold">Порог сходства <output id="rag-value" for="rag-threshold">0,27</output></label>
+              <input id="rag-threshold" type="range" min="15" max="80" step="1" value="27">
+              <div id="rag-sources" class="source-list" aria-label="Найденные источники"></div>
+            </div>
+          </div>
+          <p class="case-note">Браузер строит разреженные векторы и показывает цитату из тестового документа. <a href="./demos/knowledge.json">Тестовые регламенты</a></p>
         </div>
-        <div class="trace-body">
-          <label for="scenario">Сценарий</label>
-          <select id="scenario">
-            <option value="source">Цифра не сходится с источником</option>
-            <option value="queue">Очередь зациклилась</option>
-            <option value="budget">Попытки исчерпаны</option>
-          </select>
-          <ol class="steps" aria-label="Этапы прогона">
-            <li><button type="button" data-step="0" aria-current="step" disabled><span>01</span>Generate</button></li>
-            <li><button type="button" data-step="1" disabled><span>02</span>Execute</button></li>
-            <li><button type="button" data-step="2" disabled><span>03</span>Observe</button></li>
-            <li><button type="button" data-step="3" disabled><span>04</span>Repair</button></li>
-          </ol>
-          <div class="trace-result" id="trace-result" aria-live="polite">
-            <strong>Черновик готов</strong>
-            <p>Модель подготовила материал по карточке источника.</p>
+      </section>
+
+      <section class="case-panel" id="n8n" aria-labelledby="intake-title" hidden>
+        <header class="case-header">
+          <div class="case-top"><span class="case-type">Демо / n8n и Make</span><div class="link-pair"><a href="./demos/zakupki.n8n.json" download>n8n ↓</a><a href="./demos/make.html">Сборка в Make ↗</a></div></div>
+          <h2 id="intake-title">Куда ушла заявка</h2>
+          <p>Измените сумму или уберите вложение. Проведите одну и ту же заявку дважды, чтобы проверить защиту от дублей.</p>
+        </header>
+        <div class="case-body">
+          <form id="intake-form" class="toolbar intake-tools">
+            <label>Исходная заявка<select id="intake-case"><option value="regular">REQ-014</option><option value="expensive">REQ-015</option><option value="incomplete">REQ-016</option></select></label>
+            <label>Сумма, ₽<input id="intake-amount" type="number" inputmode="numeric" min="0" max="999999999" step="1" value="46000" required></label>
+            <label class="checkbox"><input id="intake-attachment" type="checkbox" checked>Вложение</label>
+            <button class="button primary" type="submit">Провести</button>
+          </form>
+          <div class="flow" id="intake-flow" aria-label="Ветки маршрута">
+            <div class="flow-origin"><span>Вход</span><b>Проверка</b></div>
+            <ol>
+              <li data-branch="purchases">Закупки</li>
+              <li data-branch="approval">Согласование</li>
+              <li data-branch="clarify">Уточнение</li>
+              <li data-branch="duplicate">Повтор</li>
+            </ol>
+          </div>
+          <div class="readout route-result" id="intake-result" aria-live="polite"><strong>Журнал пуст</strong><p>Заявки от 100 000 ₽ требуют согласования.</p></div>
+          <div class="case-foot"><span id="intake-count">Проведено: 0</span><button type="button" class="link-button" id="intake-reset">Очистить журнал</button></div>
+        </div>
+      </section>
+
+      <section class="case-panel" id="speech" aria-labelledby="speech-title" hidden>
+        <header class="case-header">
+          <div class="case-top"><span class="case-type">Демо / Речевая аналитика</span><span class="sample-note">Синтетические звонки</span></div>
+          <h2 id="speech-title">Что пообещал менеджер</h2>
+          <p>Прослушайте звонок или перейдите к реплике. Анализ готовой расшифровки выделяет тему и обещанный срок.</p>
+        </header>
+        <div class="case-body">
+          <div class="toolbar speech-tools">
+            <label>Запись<select id="call-select" disabled><option value="delivery">Поставка опаздывает</option><option value="quality">Повреждена упаковка</option><option value="invoice">Нужен новый счёт</option></select></label>
+            <button class="button primary" type="button" id="analyze-call" disabled>Найти обещание</button>
+          </div>
+          <div class="player" aria-label="Аудиоплеер">
+            <audio id="audio" preload="metadata"></audio>
+            <button type="button" id="play-audio" class="play" aria-label="Воспроизвести" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5 13 8l-8 5.5z" fill="currentColor"/></svg></button>
+            <div class="wave"><div id="wave-bars" class="wave-bars" aria-hidden="true"></div><input id="seek" type="range" min="0" max="1" step=".1" value="0" aria-label="Позиция в записи" disabled></div>
+            <output class="audio-clock" id="audio-clock">00:00 / 00:00</output>
+          </div>
+          <div class="split call-content">
+            <ol id="call-transcript" class="transcript" aria-label="Расшифровка звонка"><li>Загрузка расшифровки…</li></ol>
+            <div class="readout" id="call-result" aria-live="polite"><strong>Результат разбора</strong><p>Нажмите «Найти обещание».</p></div>
           </div>
         </div>
-        <details class="case">
-          <summary>Моя роль в Financecalc</summary>
-          <p>Спроектировал конвейер: поиск тем, подготовка текста, проверка источников и календарь выпуска. Разобрал зацикливание, настроил восстановление очереди и отчёты в Telegram. Разбор выше воспроизводит логику на тестовых данных.</p>
-          <p><a href="https://financecalc.ru/">Открыть Financecalc</a></p>
-        </details>
-      </figure>
-    </section>
-    <section class="frame demo-index" id="demos" aria-labelledby="demo-title">
-      <h2 id="demo-title">Демо для команд</h2>
-      <nav aria-label="Выбрать демо">
-        <a href="#rag">Поиск по регламентам</a>
-        <a href="#n8n">Маршрутизация заявок</a>
-        <a href="#speech">Разбор звонка</a>
-        <a href="#erp">Сверка заказов</a>
-      </nav>
-    </section>
-    <section class="frame demo" id="rag" aria-labelledby="rag-title">
-      <div class="demo-copy">
-        <h3 id="rag-title">Поиск по регламентам</h3>
-        <p>Найдите выдержки из тестовых документов. Ответ опирается на совпавшие фрагменты, а при слабом совпадении система просит уточнить запрос.</p>
-        <details><summary>Как устроен поиск</summary>
-          <p>Каждый документ здесь один фрагмент. Браузер строит разреженные векторы слов и ранжирует их по косинусной близости. Воспроизводимый вариант использует LangChain и InMemoryVectorStore без ключей API.</p>
-          <a href="./demos/rag_langchain.py">Код на LangChain</a> <a href="./demos/knowledge.json">Тестовые документы</a>
-        </details>
-      </div>
-      <div class="surface">
-        <form id="rag-form" role="search">
-          <label for="question">Вопрос к базе знаний</label>
-          <div class="field-row"><input id="question" name="question" maxlength="160" value="Что делать при браке упаковки?" required><button class="primary" disabled>Найти ответ</button></div>
-        </form>
-        <div class="examples" aria-label="Примеры вопросов">
-          <button type="button" data-query="Кто согласует срочную закупку?" disabled>Срочная закупка</button>
-          <button type="button" data-query="Как оформить приёмку поставки?" disabled>Приёмка</button>
-          <button type="button" data-query="Как оформить отпуск?" disabled>Вопрос вне базы</button>
+      </section>
+
+      <section class="case-panel" id="erp" aria-labelledby="erp-title" hidden>
+        <header class="case-header">
+          <div class="case-top"><span class="case-type">Демо / Odoo, 1С, CRM</span><a href="./engines.mjs">Код сравнения <span aria-hidden="true">↗</span></a></div>
+          <h2 id="erp-title">Сошлись ли остатки</h2>
+          <p>Сверьте заказ с остатками 1С. При расхождении локальное демо создаст одну тестовую задачу CRM на ревизию.</p>
+        </header>
+        <div class="case-body">
+          <div class="toolbar order-tools">
+            <label>Заказ<select id="order-select"><option value="shortage">SO-021 (недостача)</option><option value="match">SO-022 (совпадает)</option><option value="mixed">SO-023 (два расхождения)</option></select></label>
+            <button class="button" type="button" id="order-revision">Новая ревизия</button>
+            <button class="button primary" type="button" id="order-run">Сверить</button>
+          </div>
+          <div class="split order-content">
+            <div class="order-grid">
+              <div id="order-event" class="event-label">odoo:SO-021:r1</div>
+              <table class="order-table"><thead><tr><th scope="col">Артикул</th><th scope="col">Odoo</th><th scope="col">1С</th><th scope="col">Δ</th></tr></thead><tbody id="order-lines"><tr><td>FILM-A</td><td>24</td><td>20</td><td>−4</td></tr></tbody></table>
+            </div>
+            <div class="readout" id="order-result" aria-live="polite"><strong>Задач: 0</strong><p>Измените остаток или запустите сверку.</p></div>
+          </div>
+          <div class="case-foot"><span id="order-count">Задач CRM: 0</span><button type="button" class="link-button" id="order-reset">Очистить журнал</button></div>
         </div>
-        <div id="rag-result" class="output" aria-live="polite"><p>Здесь появятся ответ и фрагменты документов.</p></div>
-      </div>
-    </section>
-    <section class="frame demo" id="n8n" aria-labelledby="n8n-title">
-      <div class="demo-copy">
-        <h3 id="n8n-title">Маршрутизация заявок</h3>
-        <p>Проверьте, как заявка проходит валидацию и попадает в закупки, на согласование или на уточнение.</p>
-        <details><summary>Сценарий в n8n и Make</summary>
-          <p>Правила из браузера можно запустить в n8n. Для Make есть схема с фильтрами и тестовыми событиями. Интеграции с рабочими системами в демо не нужны.</p>
-          <a href="./demos/zakupki.n8n.json" download>Импорт в n8n</a> <a href="./demos/make.html">Сборка в Make</a>
-        </details>
-      </div>
-      <div class="surface">
-        <label for="intake-case">Заявка на закупку</label>
-        <div class="field-row"><select id="intake-case"><option value="regular">Обычная (46 000 ₽)</option><option value="expensive">Крупная (132 000 ₽)</option><option value="incomplete">Без вложения</option><option value="duplicate">Повторная заявка</option></select><button class="primary" type="button" id="intake-run" disabled>Проверить маршрут</button></div>
-        <ol class="pipeline" id="intake-pipeline" aria-label="Маршрут заявки"><li>Вход</li><li>Поля</li><li>Дубли</li><li>Маршрут</li></ol>
-        <div id="intake-result" class="output" aria-live="polite"><p>Выберите заявку и проверьте маршрут.</p></div>
-      </div>
-    </section>
-    <section class="frame demo" id="speech" aria-labelledby="speech-title">
-      <div class="demo-copy">
-        <h3 id="speech-title">Разбор звонка</h3>
-        <p>Выберите тестовый разговор. Из расшифровки выделяются тема, обещанное действие и срок со ссылкой на реплику.</p>
-        <details><summary>Откуда берутся данные</summary><p>Реплики и отметки времени заданы в примере. Анализ работает по правилам на тексте. Озвучку, если она доступна, выполняет браузер.</p></details>
-      </div>
-      <div class="surface">
-        <label for="call-case">Запись разговора</label>
-        <div class="field-row"><select id="call-case"><option value="delivery">Задержка поставки</option><option value="quality">Претензия по качеству</option><option value="invoice">Запрос счёта</option></select><button type="button" class="primary" id="call-run" disabled>Разобрать звонок</button></div>
-        <button type="button" class="quiet listen" id="call-listen" disabled hidden>Озвучить реплики</button>
-        <ol id="transcript" class="transcript" aria-label="Расшифровка"></ol>
-        <div id="call-result" class="output" aria-live="polite"><p>Результат появится после разбора.</p></div>
-      </div>
-    </section>
-    <section class="frame demo" id="erp" aria-labelledby="erp-title">
-      <div class="demo-copy">
-        <h3 id="erp-title">Сверка заказов</h3>
-        <p>Сравните строки заказа в форматах Odoo и 1С. При расхождении демо подготовит задачу для CRM и пропустит повтор события.</p>
-        <details><summary>Контракты интеграции</summary><p>Локальные адаптеры приводят тестовые данные к общим полям. Формат обмена 1С зависит от конфигурации. Задача для CRM остаётся предпросмотром.</p><a href="./engines.mjs">Код адаптеров</a></details>
-      </div>
-      <div class="surface">
-        <label for="erp-case">Событие по заказу SO-021</label>
-        <div class="field-row"><select id="erp-case"><option value="mismatch">Расхождение количества</option><option value="equal">Количество совпадает</option><option value="replay">Повтор события</option></select><button type="button" class="primary" id="erp-run" disabled>Сверить заказ</button></div>
-        <div id="erp-input" class="output columns" aria-label="Количество в исходных системах"></div>
-        <div id="erp-result" class="output" aria-live="polite"><p>Задача появится при расхождении.</p></div>
-      </div>
-    </section>
+      </section>
+    </div>
+    <noscript><p>Включите JavaScript, чтобы открыть остальные демо. Их исходники доступны на GitHub.</p></noscript>
   </main>
-  <footer class="frame footer"><p>Андрей. Прикладная AI-автоматизация</p><a href="https://github.com/Ndrewndrew/ai-portfolio">Исходники демо</a></footer>
-  <noscript><p class="frame">Для запуска демо включите JavaScript. Описание кейсов и исходники доступны без него.</p></noscript>
+  <footer class="frame footer">
+    <p>Рабочий проект Financecalc. Данные в интерактивах тестовые.</p>
+    <a href="https://t.me/ndrewx">Написать в Telegram <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>

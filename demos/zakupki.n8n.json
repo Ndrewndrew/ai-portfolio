@@ -18,7 +18,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "return [{\"id\":\"REQ-014\",\"amount\":46000,\"supplier\":\"Тест-Снаб\",\"attachment\":true,\"seen\":false},{\"id\":\"REQ-015\",\"amount\":132000,\"supplier\":\"Тест-Снаб\",\"attachment\":true,\"seen\":false},{\"id\":\"REQ-016\",\"amount\":82000,\"supplier\":\"Тест-Снаб\",\"attachment\":false,\"seen\":false},{\"id\":\"REQ-014\",\"amount\":46000,\"supplier\":\"Тест-Снаб\",\"attachment\":true,\"seen\":true}].map(json => ({ json }));"
+        "jsCode": "return [{\"id\":\"REQ-014\",\"amount\":46000,\"supplier\":\"Тест-Снаб\",\"attachment\":true},{\"id\":\"REQ-015\",\"amount\":132000,\"supplier\":\"Тест-Снаб\",\"attachment\":true},{\"id\":\"REQ-016\",\"amount\":82000,\"supplier\":\"Тест-Снаб\",\"attachment\":false},{\"id\":\"REQ-014\",\"amount\":46000,\"supplier\":\"Тест-Снаб\",\"attachment\":true},{\"id\":\"REQ-014\",\"amount\":178000,\"supplier\":\"Тест-Снаб\",\"attachment\":true}].map(json => ({ json }));"
       },
       "position": [
         260,
@@ -31,7 +31,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "function routeRequest({ id, amount, supplier, attachment, seen }) {\n  if (typeof id !== 'string' || !id || !Number.isFinite(amount) || amount <= 0 || !supplier || !attachment) {\n    return { route: 'Уточнение', explanation: 'У заявки не хватает обязательных полей или вложения.' };\n  }\n  if (seen) return { route: 'Дубль', explanation: 'Идентификатор уже обработан. Повторную задачу не создаём.' };\n  if (amount >= 100000) return { route: 'Согласование', explanation: 'Сумму от 100 000 ₽ проверяет руководитель.' };\n  return { route: 'Закупки', explanation: 'Заявка прошла проверку и готова к передаче в очередь закупок.' };\n}\nreturn $input.all().map(({ json }) => ({ json: { ...json, ...routeRequest(json) } }));"
+        "jsCode": "const routeRequest = function routeRequest({ id, amount, supplier, attachment }, processed) {\n  if (typeof id !== 'string' || !id.trim() || !Number.isSafeInteger(amount) || amount <= 0 || typeof supplier !== 'string' || !supplier.trim() || attachment !== true) {\n    return { branch: 'clarify', explanation: 'Нужны номер заявки, поставщик, положительная сумма и вложение.' };\n  }\n  const key = id.trim().toUpperCase();\n  const signature = JSON.stringify([amount,supplier.trim()]);\n  if (processed.has(key)) {\n    return processed.get(key) === signature\n      ? { branch: 'duplicate', explanation: 'Такой номер и содержимое уже в журнале. Повторная задача не создана.' }\n      : { branch: 'conflict', explanation: 'Содержимое поменялось при том же номере. Требуется отдельная ревизия.' };\n  }\n  processed.set(key, signature);\n  return amount >= 100000\n    ? { branch: 'approval', explanation: 'Сумму от 100 000 ₽ проверяет руководитель.' }\n    : { branch: 'purchases', explanation: 'Проверки пройдены. Заявка попала в очередь закупок.' };\n};\nconst labels = {\"clarify\":\"На уточнение\",\"duplicate\":\"Дубль\",\"conflict\":\"Конфликт версий\",\"approval\":\"На согласование\",\"purchases\":\"В закупки\"};\nconst processed = new Map();\nreturn $input.all().map(({ json }) => { const result = routeRequest(json, processed); return { json: { ...json, ...result, route: labels[result.branch] } }; });"
       },
       "position": [
         520,
