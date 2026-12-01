@@ -1,16 +1,16 @@
-# AI-портфолио @ndrewx
+# Портфолио @ndrewx
 
-[Открыть портфолио](https://ndrewndrew.github.io/ai-portfolio/) · [Telegram](https://t.me/ndrewx)
+[Открыть каталог проектов](https://ndrewndrew.github.io/ai-portfolio/) · [AI-автоматизация](https://ndrewndrew.github.io/ai-portfolio/project.html?p=ai) · [Telegram](https://t.me/ndrewx)
 
 | Кейс | Что можно проверить |
 | --- | --- |
-| [Financecalc](https://ndrewndrew.github.io/ai-portfolio/#financecalc) | Изменить цифру в черновике, отключить автоповтор, пройти журнал по шагам и сравнить исходный текст с результатом |
-| [Регламенты](https://ndrewndrew.github.io/ai-portfolio/#rag) | Задать вопрос, выбрать цитату из результатов и повысить порог сходства |
-| [Закупки](https://ndrewndrew.github.io/ai-portfolio/#n8n) | Изменить сумму или вложение, провести заявку повторно и проверить журнал |
-| [Звонки](https://ndrewndrew.github.io/ai-portfolio/#speech) | Прослушать синтетический диалог, найти обещанный срок и перейти к реплике |
-| [Заказы](https://ndrewndrew.github.io/ai-portfolio/#erp) | Сравнить остатки по двум позициям, увидеть задачу CRM и провести новую ревизию |
+| [Финансовый портал](https://ndrewndrew.github.io/ai-portfolio/lab/#financial-portal) | Изменить цифру в черновике, отключить автоповтор и пройти проверку по шагам |
+| [Регламенты](https://ndrewndrew.github.io/ai-portfolio/lab/#rag) | Задать вопрос, выбрать цитату из результатов и повысить порог сходства |
+| [Закупки](https://ndrewndrew.github.io/ai-portfolio/lab/#n8n) | Изменить сумму или вложение, провести заявку повторно и проверить журнал |
+| [Звонки](https://ndrewndrew.github.io/ai-portfolio/lab/#speech) | Прослушать синтетический диалог, найти обещанный срок и перейти к реплике |
+| [Заказы](https://ndrewndrew.github.io/ai-portfolio/lab/#erp) | Сравнить остатки по двум позициям, увидеть задачу CRM и провести новую ревизию |
 
-Financecalc — рабочий проект. Его прогон и четыре остальных демо используют тестовые данные. Поиск показывает цитаты из локальной базы. Разбор звонка получает готовую расшифровку. Обмен с Odoo, 1С и CRM представлен локальными адаптерами.
+Поиск показывает цитаты из локальной базы. Разбор звонка использует готовую расшифровку. Обмен с Odoo, 1С и CRM воспроизводят локальные адаптеры.
 
 ## Запуск
 
@@ -31,4 +31,4 @@ python demos/rag_langchain.py 'Что делать при браке упако�
 
 [Сценарий n8n](demos/zakupki.n8n.json) запускается вручную и использует журнал в пределах текущего прогона. [Инструкция для Make](https://ndrewndrew.github.io/ai-portfolio/demos/make.html) воспроизводит правила на отдельном тестовом журнале.
 
-Шрифт Golos Text распространяется по [SIL Open Font License](demos/OFL-Golos-Text.txt). Звонки озвучены локально с помощью [Piper](https://github.com/OHF-Voice/piper1-gpl), модели [Denis](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium) и [Dmitri](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/dmitri/medium).
+Лицензии шрифтов [JetBrains Mono](assets/OFL-JetBrains-Mono.txt) и [Golos Text](demos/OFL-Golos-Text.txt). Звонки озвучены в [Piper](https://github.com/OHF-Voice/piper1-gpl), голоса [Denis](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium) и [Dmitri](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/dmitri/medium).

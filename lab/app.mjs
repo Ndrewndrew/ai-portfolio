@@ -20,7 +20,7 @@ const audio = $('#audio');
 let currentCase;
 
 function openCase(key) {
-  key = panels.has(key) ? key : key === 'demos' ? currentCase ?? 'financecalc' : 'financecalc';
+  key = panels.has(key) ? key : key === 'demos' ? currentCase ?? 'financial-portal' : 'financial-portal';
   if (key === currentCase) return;
   if (currentCase === 'speech') audio.pause();
   for (const link of links) {
@@ -176,7 +176,7 @@ async function searchDocs() {
   if (!knowledge) {
     readout(ragOutput,'Загружаю регламенты','');
     try {
-      knowledgeRequest ??= fetch(new URL('./demos/knowledge.json',import.meta.url)).then(response => {
+      knowledgeRequest ??= fetch(new URL('../demos/knowledge.json',import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Не удалось открыть файл');
         return response.json();
       });
@@ -251,7 +251,7 @@ const time = seconds => `${String(Math.floor(seconds / 60)).padStart(2,'0')}:${S
 async function fetchCalls() {
   if (callData || callRequest) return;
   try {
-    callRequest = fetch(new URL('./demos/calls/calls.json',import.meta.url)).then(response => {
+    callRequest = fetch(new URL('../demos/calls/calls.json',import.meta.url)).then(response => {
       if (!response.ok) throw new Error('Недоступен файл аудио');
       return response.json();
     });
@@ -272,7 +272,7 @@ function setRecording() {
   if (clipURL) URL.revokeObjectURL(clipURL);
   clipURL = undefined;
   const request = ++clipRequest;
-  const file = new URL('./demos/calls/' + sample.audio,import.meta.url);
+  const file = new URL('../demos/calls/' + sample.audio,import.meta.url);
   void fetch(file).then(response => {
     if (!response.ok) throw new Error('Недоступна запись');
     return response.blob();

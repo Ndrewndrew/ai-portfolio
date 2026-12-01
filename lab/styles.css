@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: 'Golos Text';
-  src: url('./demos/golos-cyrillic.woff2') format('woff2');
+  src: url('../demos/golos-cyrillic.woff2') format('woff2');
   font-style: normal;
   font-weight: 400 900;
   font-display: optional;
@@ -11,7 +11,7 @@
 }
 @font-face {
   font-family: 'Golos Text';
-  src: url('./demos/golos-latin.woff2') format('woff2');
+  src: url('../demos/golos-latin.woff2') format('woff2');
   font-style: normal;
   font-weight: 400 900;
   font-display: optional;
